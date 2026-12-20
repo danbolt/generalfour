@@ -36,6 +36,7 @@ InputStatePolling="*uid://62dxqale3pec"
 InputSpriteIcons="*uid://cs2hbhpsx60b4"
 Teams="*uid://db3g8oeff7l60"
 CollisionLayers="*uid://cldm88aow7lts"
+DisplaySettings="*uid://bnpxhml1bptr3"
 
 [display]
 

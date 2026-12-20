@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_rphny"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_y7be5"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_juyxp"]
+[ext_resource type="Script" uid="uid://cck8nev6tupy3" path="res://scripts/hud_root.gd" id="7_bev8n"]
 [ext_resource type="Script" uid="uid://btogrq2aslhhv" path="res://scripts/gameplay_mouse_control_logic.gd" id="7_juyxp"]
 
 [sub_resource type="Resource" id="Resource_bev8n"]
@@ -69,3 +70,38 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="GameplayMouseControlLogic" type="Node" parent="." unique_id=1453651101]
 script = ExtResource("7_juyxp")
 metadata/_custom_type_script = "uid://btogrq2aslhhv"
+
+[node name="GameplayHUDRoot" type="AspectRatioContainer" parent="." unique_id=910278406]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_bev8n")
+metadata/_custom_type_script = "uid://cck8nev6tupy3"
+
+[node name="GameplayHUD" type="Control" parent="GameplayHUDRoot" unique_id=129750410]
+layout_mode = 2
+
+[node name="CurrentPlayerStats" type="Control" parent="GameplayHUDRoot/GameplayHUD" unique_id=1499398563]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 48.0
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="GameplayHUDRoot/GameplayHUD/CurrentPlayerStats" unique_id=480154463]
+unique_name_in_owner = true
+layout_mode = 1
+offset_right = 195.0
+offset_bottom = 27.0
+max_value = 1.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="GameplayHUDRoot/GameplayHUD/CurrentPlayerStats" unique_id=1169718313]
+layout_mode = 0
+offset_right = 52.0
+offset_bottom = 23.0
+text = "Health"

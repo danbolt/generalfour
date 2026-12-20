@@ -7,6 +7,9 @@ class_name Gameplay extends Node3D
 @onready var ground_camera: PhantomCamera3D = %GroundCamera
 @onready var fly_camera: PhantomCamera3D = %FlyCamera
 
+@onready var current_player_stats: Control = %CurrentPlayerStats
+@onready var player_health_bar: ProgressBar = %PlayerHealthBar
+
 const GROUND_CAMERA_PRIORITY: int = 5
 const FLY_CAMERA_PRIORITY_LOW: int = 1
 const FLY_CAMERA_PRIORITY_HIGH: int = 10
@@ -15,14 +18,16 @@ func _ready() -> void:
 	ground_camera.priority = GROUND_CAMERA_PRIORITY
 	fly_camera.priority = FLY_CAMERA_PRIORITY_LOW
 
-func _check_active_camera() -> void:
+func _get_current_player() -> PlayerAvatar:
 	var our_multiplayer_id := multiplayer.get_unique_id()
-	var current_player: PlayerAvatar = null
-	
 	for player: PlayerAvatar in players.get_children():
 		if player.player_input.get_multiplayer_authority() == our_multiplayer_id:
-			current_player = player
-			break
+			return player
+			
+	return null
+
+func _check_active_camera() -> void:
+	var current_player: PlayerAvatar = _get_current_player()
 	
 	if current_player != null:
 		ground_camera.follow_target = current_player
@@ -37,5 +42,15 @@ func _check_active_camera() -> void:
 			fly_camera.priority = FLY_CAMERA_PRIORITY_LOW
 			
 
-func _process(_delta: float) -> void:
+func _refresh_hud(_delta: float) -> void:
+	var current_player := _get_current_player()
+	if current_player:
+		current_player_stats.visible = true
+		
+		player_health_bar.value = float(current_player.health) / float(current_player.max_health)
+	else:
+		current_player_stats.visible = false
+
+func _process(delta: float) -> void:
 	_check_active_camera()
+	_refresh_hud(delta)
