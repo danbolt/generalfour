@@ -7,21 +7,11 @@ class_name ForwardPawn extends Pawn
 
 @onready var hurtbox: Hurtbox = %Hurtbox
 
-var _is_attacking: bool = false
-@export var is_attacking: bool:
-	get:
-		return _is_attacking
-	set(value):
-		_is_attacking = value
+@export var is_attacking: bool
 @export var attack_time: float = 0.0
 const ATTACK_DURATION: float = 0.41516
 
-var _is_cooling_down: bool = false
-@export var is_cooling_down: bool:
-	get:
-		return _is_cooling_down
-	set(value):
-		_is_cooling_down = value
+@export var is_cooling_down: bool
 const COOLDOWN_DURATION: float = 0.654
 
 func _rollback_tick(delta: float, _tick: int, _is_fresh: bool):
@@ -39,6 +29,7 @@ func _rollback_tick(delta: float, _tick: int, _is_fresh: bool):
 		is_attacking = false
 	
 	if is_cooling_down:
+		is_attacking = false
 		attack_time += delta
 		if attack_time > COOLDOWN_DURATION:
 			is_cooling_down = false
@@ -105,4 +96,3 @@ func _rollback_tick(delta: float, _tick: int, _is_fresh: bool):
 	
 func _ready() -> void:
 	super._ready()
-	
