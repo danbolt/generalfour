@@ -28,7 +28,7 @@ height = 0.8
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8ea2q"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_eb0ie"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_pegq6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rf44s"]
 albedo_color = Color(1, 0, 0, 1)
@@ -98,7 +98,7 @@ knockback_duration = 0.216
 metadata/_custom_type_script = "uid://ukdce50gkfkd"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1829125779]
-shape = SubResource("BoxShape3D_eb0ie")
+shape = SubResource("BoxShape3D_pegq6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Hurtbox" unique_id=1233124514]
 cast_shadow = 0
