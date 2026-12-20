@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://csu5e2mb1h7c7"]
+
+[ext_resource type="Script" uid="uid://bgw812p0g8311" path="res://scripts/gameplay.gd" id="1_vd3jt"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_pj3tq"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_rphny"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_y7be5"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_juyxp"]
+[ext_resource type="Script" uid="uid://btogrq2aslhhv" path="res://scripts/gameplay_mouse_control_logic.gd" id="7_juyxp"]
+
+[sub_resource type="Resource" id="Resource_bev8n"]
+script = ExtResource("4_y7be5")
+
+[sub_resource type="Resource" id="Resource_p3dph"]
+script = ExtResource("5_juyxp")
+
+[node name="Gameplay" type="Node3D" unique_id=400286588]
+script = ExtResource("1_vd3jt")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1599315453]
+physics_interpolation_mode = 2
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1928252608]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("2_pj3tq")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="Level" type="Node3D" parent="." unique_id=2096574071]
+unique_name_in_owner = true
+
+[node name="Players" type="Node3D" parent="." unique_id=84770419]
+unique_name_in_owner = true
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=852563883]
+_spawnable_scenes = PackedStringArray("uid://d0ix8gh52vn1d")
+spawn_path = NodePath("../Players")
+
+[node name="Pawns" type="Node3D" parent="." unique_id=497351161]
+unique_name_in_owner = true
+
+[node name="PawnSpawner" type="MultiplayerSpawner" parent="." unique_id=402406144]
+_spawnable_scenes = PackedStringArray("uid://cuuftecms66h0")
+spawn_path = NodePath("../Pawns")
+
+[node name="GroundCamera" type="Node3D" parent="." unique_id=1064478064]
+unique_name_in_owner = true
+script = ExtResource("3_rphny")
+follow_mode = 2
+look_at_mode = 2
+tween_resource = SubResource("Resource_bev8n")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_p3dph")
+follow_offset = Vector3(-7, 9, 0)
+follow_damping_value = Vector3(0.1, 0, 0.1)
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="FlyCamera" type="Node3D" parent="." unique_id=525730328]
+unique_name_in_owner = true
+script = ExtResource("3_rphny")
+follow_mode = 2
+look_at_mode = 2
+tween_resource = SubResource("Resource_bev8n")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_p3dph")
+follow_offset = Vector3(-8, 16, 0)
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="GameplayMouseControlLogic" type="Node" parent="." unique_id=1453651101]
+script = ExtResource("7_juyxp")
+metadata/_custom_type_script = "uid://btogrq2aslhhv"

@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://d0ix8gh52vn1d"]
+
+[ext_resource type="Script" uid="uid://dkcvq204qmvg6" path="res://scripts/units/player_avatar.gd" id="1_kjm7o"]
+[ext_resource type="Script" uid="uid://0jncaj6jvm6b" path="res://scripts/player_input.gd" id="2_cegvg"]
+[ext_resource type="Script" uid="uid://d350u8evihs1u" path="res://addons/netfox/rollback/rollback-synchronizer.gd" id="3_73g43"]
+[ext_resource type="Script" uid="uid://dour8fehaaugp" path="res://addons/netfox/tick-interpolator.gd" id="4_ag4fn"]
+[ext_resource type="Script" uid="uid://bryfqwbtdjei5" path="res://scripts/hitbox.gd" id="5_8ea2q"]
+[ext_resource type="Script" uid="uid://3lbngqcexe0l" path="res://addons/netfox/state-synchronizer.gd" id="6_4jy6u"]
+[ext_resource type="Script" uid="uid://ukdce50gkfkd" path="res://scripts/hurtbox.gd" id="7_3ai4n"]
+[ext_resource type="Script" uid="uid://lfd2vhb7osuw" path="res://scripts/aggrobox.gd" id="8_eb0ie"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8k1yy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cegvg"]
+albedo_color = Color(0.6550521, 0.26157016, 0.23836711, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cegvg"]
+material = SubResource("StandardMaterial3D_cegvg")
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ag4fn"]
+properties/0/path = NodePath(".:currently_owned_peer_id")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_2t67n"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ea2q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eb0ie"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rf44s"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7fw3o"]
+material = SubResource("StandardMaterial3D_rf44s")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pegq6"]
+
+[node name="RedBoxPlayer" type="CharacterBody3D" unique_id=483849166]
+collision_layer = 0
+script = ExtResource("1_kjm7o")
+metadata/_custom_type_script = "uid://dkcvq204qmvg6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2050547257]
+shape = SubResource("SphereShape3D_8k1yy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=962222502]
+mesh = SubResource("BoxMesh_cegvg")
+
+[node name="PlayerInput" type="Node" parent="." unique_id=251086649]
+unique_name_in_owner = true
+script = ExtResource("2_cegvg")
+metadata/_custom_type_script = "uid://cpiuf65vuu0oa"
+
+[node name="RollbackSynchronizer" type="Node" parent="." unique_id=1012157126 node_paths=PackedStringArray("root")]
+unique_name_in_owner = true
+script = ExtResource("3_73g43")
+root = NodePath("..")
+enable_prediction = true
+state_properties = Array[String]([":global_transform", ":is_flying", ":health", ":max_health", ":is_attacking", ":attack_time", ":is_knocked_back", ":_knockback_direction", ":_knockback_time_remaining"])
+input_properties = Array[String](["PlayerInput:movement_input", "PlayerInput:is_fly_pressed", "PlayerInput:is_attack_pressed"])
+metadata/_custom_type_script = "uid://d350u8evihs1u"
+
+[node name="TickInterpolator" type="Node" parent="." unique_id=1766171668 node_paths=PackedStringArray("root")]
+script = ExtResource("4_ag4fn")
+root = NodePath("..")
+properties = Array[String]([":global_transform"])
+metadata/_custom_type_script = "uid://dour8fehaaugp"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=572263183]
+replication_config = SubResource("SceneReplicationConfig_ag4fn")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=965077523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.54691255)
+mesh = SubResource("SphereMesh_2t67n")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=1049491421]
+script = ExtResource("5_8ea2q")
+metadata/_custom_type_script = "uid://bryfqwbtdjei5"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1711721629]
+shape = SubResource("BoxShape3D_8ea2q")
+
+[node name="StateSynchronizer" type="Node" parent="." unique_id=813210778 node_paths=PackedStringArray("root")]
+script = ExtResource("6_4jy6u")
+root = NodePath("..")
+properties = Array[String]([":team"])
+metadata/_custom_type_script = "uid://3lbngqcexe0l"
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1165970065]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+script = ExtResource("7_3ai4n")
+knockback_duration = 0.216
+metadata/_custom_type_script = "uid://ukdce50gkfkd"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1829125779]
+shape = SubResource("BoxShape3D_eb0ie")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hurtbox" unique_id=1233124514]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_7fw3o")
+
+[node name="RollbackSynchronizer" type="Node" parent="Hurtbox" unique_id=2038222408 node_paths=PackedStringArray("root")]
+script = ExtResource("3_73g43")
+root = NodePath("..")
+state_properties = Array[String]([":process_mode", ":visible"])
+metadata/_custom_type_script = "uid://d350u8evihs1u"
+
+[node name="Aggrobox" type="Area3D" parent="." unique_id=465776993]
+script = ExtResource("8_eb0ie")
+metadata/_custom_type_script = "uid://lfd2vhb7osuw"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aggrobox" unique_id=1446001113]
+shape = SubResource("SphereShape3D_pegq6")

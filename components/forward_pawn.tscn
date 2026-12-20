@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cuuftecms66h0"]
+
+[ext_resource type="Script" uid="uid://bmlgnxxds4lbp" path="res://scripts/units/forward_pawn.gd" id="1_d3nuy"]
+[ext_resource type="Script" uid="uid://bryfqwbtdjei5" path="res://scripts/hitbox.gd" id="2_4sbae"]
+[ext_resource type="Script" uid="uid://dour8fehaaugp" path="res://addons/netfox/tick-interpolator.gd" id="4_rf44s"]
+[ext_resource type="Script" uid="uid://ck2bpiwgqxj8v" path="res://scripts/watchbox.gd" id="5_16d45"]
+[ext_resource type="Script" uid="uid://d350u8evihs1u" path="res://addons/netfox/rollback/rollback-synchronizer.gd" id="5_rf44s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4sbae"]
+radius = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_prmeq"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d3nuy"]
+radius = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rf44s"]
+size = Vector3(3.1252441, 2.288086, 3.6508179)
+
+[node name="ForwardPawn" type="CharacterBody3D" unique_id=1585295647]
+collision_layer = 0
+script = ExtResource("1_d3nuy")
+move_speed = 2.0
+metadata/_custom_type_script = "uid://bwgr1rchuk4da"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1271732997]
+shape = SubResource("SphereShape3D_4sbae")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=535704894]
+mesh = SubResource("SphereMesh_prmeq")
+
+[node name="Nose" type="MeshInstance3D" parent="." unique_id=1837183171]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0, 0.31750083)
+mesh = SubResource("SphereMesh_prmeq")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=29511826]
+script = ExtResource("2_4sbae")
+metadata/_custom_type_script = "uid://bryfqwbtdjei5"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1416334258]
+shape = SubResource("SphereShape3D_d3nuy")
+
+[node name="TickInterpolator" type="Node" parent="." unique_id=188112758 node_paths=PackedStringArray("root")]
+script = ExtResource("4_rf44s")
+root = NodePath("..")
+properties = Array[String]([":global_transform"])
+metadata/_custom_type_script = "uid://dour8fehaaugp"
+
+[node name="RollbackSynchronizer" type="Node" parent="." unique_id=848004827 node_paths=PackedStringArray("root")]
+script = ExtResource("5_rf44s")
+root = NodePath("..")
+state_properties = Array[String]([":global_transform", ":team", ":applied_direction", ":health", ":max_health", ":is_knocked_back", ":_knockback_direction", ":_knockback_time_remaining"])
+metadata/_custom_type_script = "uid://d350u8evihs1u"
+
+[node name="FrontWatchbox" type="Area3D" parent="." unique_id=1787522823]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+script = ExtResource("5_16d45")
+metadata/_custom_type_script = "uid://ck2bpiwgqxj8v"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontWatchbox" unique_id=484771941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.3254089)
+shape = SubResource("BoxShape3D_rf44s")
