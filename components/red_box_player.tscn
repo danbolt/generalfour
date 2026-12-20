@@ -41,6 +41,7 @@ material = SubResource("StandardMaterial3D_rf44s")
 [node name="RedBoxPlayer" type="CharacterBody3D" unique_id=483849166]
 collision_layer = 0
 script = ExtResource("1_kjm7o")
+max_health = 100
 metadata/_custom_type_script = "uid://dkcvq204qmvg6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2050547257]
