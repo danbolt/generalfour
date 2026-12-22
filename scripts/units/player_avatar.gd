@@ -7,14 +7,9 @@ var move_speed_while_flying: float = 12.0
 
 @onready var rollback_synchronizer: RollbackSynchronizer = %RollbackSynchronizer
 
-@onready var hurtbox: Hurtbox = %Hurtbox
-
 @export var currently_owned_peer_id: int = 1
 
 @export var is_flying: bool = false
-@export var is_attacking: bool = false
-@export var attack_time: float = 0.0
-const ATTACK_DURATION: float = 0.41516
 
 const FLY_HEIGHT: float = 4.0
 const FLY_HEIGHT_SQUARED: float = FLY_HEIGHT * FLY_HEIGHT
@@ -22,31 +17,13 @@ const FLY_SPEED: float = 2.0
 
 func _rollback_tick(delta: float, _tick: int, _is_fresh: bool):
 	_rollback_knockback_tick(delta)
-	if is_knocked_back:
-		is_attacking = false
-	
-	if is_attacking:
-		attack_time += delta
-		if attack_time >= ATTACK_DURATION:
-			is_attacking = false
-		
-	if is_attacking:
-		hurtbox.visible = true
-		hurtbox.process_mode = Node.PROCESS_MODE_INHERIT
-	else:
-		hurtbox.visible = false
-		hurtbox.process_mode = Node.PROCESS_MODE_DISABLED
-		
-	if player_input.is_fly_pressed:
-		is_flying = not is_flying
-		
-	if (not is_attacking) and (not is_flying) and (not is_knocked_back) and player_input.is_attack_pressed:
-		is_attacking = true
-		attack_time = 0.0
-		
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
+	if player_input.is_fly_pressed:
+		is_flying = not is_flying
+
 	if is_flying:
 		var at_fly_height: bool = false
 		if not is_on_floor():
@@ -67,16 +44,12 @@ func _rollback_tick(delta: float, _tick: int, _is_fresh: bool):
 	if is_knocked_back:
 		velocity.x = current_knockback_velocity.x
 		velocity.z = current_knockback_velocity.z
-		
-	if is_attacking:
-		velocity.x = 0.0
-		velocity.z = 0.0
 
 	velocity *= NetworkTime.physics_factor
 	move_and_slide()
 	velocity /= NetworkTime.physics_factor
 	
-	if (not is_attacking) and (not player_input.movement_input.is_zero_approx()):
+	if (not player_input.movement_input.is_zero_approx()):
 		rotation.y = atan2(player_input.movement_input.y, player_input.movement_input.x * -1.0) - (PI * 0.5)
 
 func _ready() -> void:
@@ -88,10 +61,7 @@ func _ready() -> void:
 	set_multiplayer_authority(1)
 	rollback_synchronizer.process_settings()
 	
-	is_attacking = false
 	is_flying = false
-	hurtbox.visible = false
-	hurtbox.process_mode = Node.PROCESS_MODE_DISABLED
 
 func _process(_delta: float) -> void:
 	if player_input.get_multiplayer_authority() != currently_owned_peer_id:

@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://dour8fehaaugp" path="res://addons/netfox/tick-interpolator.gd" id="4_ag4fn"]
 [ext_resource type="Script" uid="uid://bryfqwbtdjei5" path="res://scripts/hitbox.gd" id="5_8ea2q"]
 [ext_resource type="Script" uid="uid://3lbngqcexe0l" path="res://addons/netfox/state-synchronizer.gd" id="6_4jy6u"]
-[ext_resource type="Script" uid="uid://ukdce50gkfkd" path="res://scripts/hurtbox.gd" id="7_3ai4n"]
 [ext_resource type="Script" uid="uid://lfd2vhb7osuw" path="res://scripts/aggrobox.gd" id="8_eb0ie"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_8k1yy"]
@@ -27,14 +26,6 @@ radius = 0.4
 height = 0.8
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8ea2q"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_pegq6"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rf44s"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7fw3o"]
-material = SubResource("StandardMaterial3D_rf44s")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pegq6"]
 
@@ -89,26 +80,6 @@ script = ExtResource("6_4jy6u")
 root = NodePath("..")
 properties = Array[String]([":team"])
 metadata/_custom_type_script = "uid://3lbngqcexe0l"
-
-[node name="Hurtbox" type="Area3D" parent="." unique_id=1165970065]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
-script = ExtResource("7_3ai4n")
-knockback_duration = 0.216
-metadata/_custom_type_script = "uid://ukdce50gkfkd"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1829125779]
-shape = SubResource("BoxShape3D_pegq6")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Hurtbox" unique_id=1233124514]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_7fw3o")
-
-[node name="RollbackSynchronizer" type="Node" parent="Hurtbox" unique_id=2038222408 node_paths=PackedStringArray("root")]
-script = ExtResource("3_73g43")
-root = NodePath("..")
-state_properties = Array[String]([":process_mode", ":visible"])
-metadata/_custom_type_script = "uid://d350u8evihs1u"
 
 [node name="Aggrobox" type="Area3D" parent="." unique_id=465776993]
 script = ExtResource("8_eb0ie")

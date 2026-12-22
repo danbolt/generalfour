@@ -1,7 +1,5 @@
 class_name Hitbox extends Area3D
 
-signal struck(intruding_hurtbox: Hurtbox)
-
 func _ready() -> void:
 	monitoring = false
 	monitorable = true
@@ -19,6 +17,3 @@ func set_team(team: Teams.Team) -> void:
 			set_collision_layer_value(CollisionLayers.TEAM_3_HITBOX, true)
 		Teams.Team.TEAM_4:
 			set_collision_layer_value(CollisionLayers.TEAM_4_HITBOX, true)
-
-func get_striken(intruding_hurtbox: Hurtbox) -> void:
-	struck.emit(intruding_hurtbox)

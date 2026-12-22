@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://dour8fehaaugp" path="res://addons/netfox/tick-interpolator.gd" id="4_rf44s"]
 [ext_resource type="Script" uid="uid://ck2bpiwgqxj8v" path="res://scripts/watchbox.gd" id="5_16d45"]
 [ext_resource type="Script" uid="uid://d350u8evihs1u" path="res://addons/netfox/rollback/rollback-synchronizer.gd" id="5_rf44s"]
-[ext_resource type="Script" uid="uid://ukdce50gkfkd" path="res://scripts/hurtbox.gd" id="6_16d45"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4sbae"]
 radius = 0.4
@@ -21,14 +20,6 @@ radius = 0.4
 size = Vector3(3.1252441, 2.288086, 3.6508179)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eb0ie"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_pegq6"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rf44s"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7fw3o"]
-material = SubResource("StandardMaterial3D_rf44s")
 
 [node name="ForwardPawn" type="CharacterBody3D" unique_id=1585295647]
 collision_layer = 0
@@ -83,23 +74,3 @@ metadata/_custom_type_script = "uid://ck2bpiwgqxj8v"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackLandsDetectionBox" unique_id=23767629]
 shape = SubResource("BoxShape3D_eb0ie")
-
-[node name="Hurtbox" type="Area3D" parent="." unique_id=1802239169]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
-script = ExtResource("6_16d45")
-knockback_duration = 0.216
-metadata/_custom_type_script = "uid://ukdce50gkfkd"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=422371845]
-shape = SubResource("BoxShape3D_pegq6")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Hurtbox" unique_id=1022747949]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_7fw3o")
-
-[node name="RollbackSynchronizer" type="Node" parent="Hurtbox" unique_id=1678964137 node_paths=PackedStringArray("root")]
-script = ExtResource("5_rf44s")
-root = NodePath("..")
-state_properties = Array[String]([":process_mode", ":visible"])
-metadata/_custom_type_script = "uid://d350u8evihs1u"

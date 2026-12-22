@@ -1,7 +1,5 @@
 class_name IngameUnit extends CharacterBody3D
 
-signal struck(enemy_hurtbox: Hitbox, hitbox: Hurtbox)
-
 var _team: Teams.Team = Teams.Team.TEAM_1
 @export var team: Teams.Team:
 	get:
@@ -69,8 +67,6 @@ func _on_hitbox_struck(hurtbox: Hurtbox, hitbox: Hitbox) -> void:
 		_knockback_time_remaining = hurtbox.knockback_duration
 		mutated = true
 	
-	struck.emit(hurtbox, hitbox)
-	
 	if mutated:
 		NetworkRollback.mutate(self)
 
@@ -85,8 +81,6 @@ func _rollback_knockback_tick(delta: float) -> void:
 func initialize_unit() -> void:
 	var hitbox_search_results := find_children("", "Hitbox", true, false)
 	hitboxes.assign(hitbox_search_results)
-	for hitbox: Hitbox in hitboxes:
-		hitbox.struck.connect(_on_hitbox_struck.bind(hitbox))
 	
 	var hurtbox_search_results := find_children("", "Hurtbox", true, false)
 	hurtboxes.assign(hurtbox_search_results)
